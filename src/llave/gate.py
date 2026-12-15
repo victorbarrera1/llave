@@ -52,6 +52,20 @@ class LicenseRequired(Exception):
     """Raised by :meth:`Gate.require` when this machine can't use a feature."""
 
 
+_PROVIDER_NAMES = {
+    "offline": "signed key",
+    "polar": "Polar",
+    "gumroad": "Gumroad",
+    "lemonsqueezy": "Lemon Squeezy",
+}
+
+
+def provider_label(name: str) -> str:
+    """``anyof:polar+offline`` -> ``Polar or signed key``."""
+    parts = name.removeprefix("anyof:").split("+")
+    return " or ".join(_PROVIDER_NAMES.get(part, part) for part in parts)
+
+
 def _hint(key: str) -> str:
     key = "".join(key.split())
     return f"...{key[-6:]}" if len(key) > 6 else "..."
@@ -277,7 +291,7 @@ class Gate:
                 if self.buy_url:
                     print(f"Get a license: {self.buy_url}")
                 return 1
-            print(f"{self.app}: {lic.plan} license ({lic.provider}), key {lic.key_hint}")
+            print(f"{self.app}: {lic.plan} license ({provider_label(lic.provider)}), key {lic.key_hint}")
             if lic.customer:
                 print(f"Licensed to: {lic.customer}")
             print(f"It {lic.expires_text()}.")
