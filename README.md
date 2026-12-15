@@ -80,6 +80,8 @@ llave issue --app my-tool --to buyer@example.com --days 365 --plan team
 
 and send them the key. They run `my-tool license activate LLAVE-...` once. Done.
 
+A key unlocks its own plan name plus the features you list for that plan, so a `team` key doesn't pass `gate.has("pro")` until you say so in `my_tool_license.py`: `plans={"pro": [], "team": ["pro"]}`.
+
 Try the whole flow with the [captions example](examples/captions).
 
 ## Use a store instead
