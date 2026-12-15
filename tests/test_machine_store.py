@@ -12,6 +12,23 @@ def test_fingerprint_is_stable_and_salted_by_app(monkeypatch):
     assert a != machine.fingerprint("other-tool")
 
 
+def test_fingerprint_ignores_a_random_mac(monkeypatch):
+    # No readable MAC: uuid.getnode() makes up a new one (multicast bit set) on every run.
+    monkeypatch.delenv("LLAVE_FINGERPRINT", raising=False)
+    monkeypatch.setattr(machine.uuid, "getnode", lambda: 0x010000000001)
+    a = machine.fingerprint("haiku")
+    monkeypatch.setattr(machine.uuid, "getnode", lambda: 0x030000000002)
+    assert machine.fingerprint("haiku") == a
+
+
+def test_fingerprint_uses_a_real_mac(monkeypatch):
+    monkeypatch.delenv("LLAVE_FINGERPRINT", raising=False)
+    monkeypatch.setattr(machine.uuid, "getnode", lambda: 0x020000000001)
+    a = machine.fingerprint("haiku")
+    monkeypatch.setattr(machine.uuid, "getnode", lambda: 0x020000000002)
+    assert machine.fingerprint("haiku") != a
+
+
 def test_fingerprint_override(monkeypatch):
     monkeypatch.setenv("LLAVE_FINGERPRINT", "fixed")
     assert machine.fingerprint("haiku") == "fixed"
