@@ -4,6 +4,8 @@ All notable changes to llave are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-15
+
 ### Added
 
 - Offline license keys signed with Ed25519 (`issue_key`, `verify_key`), with plans, features and optional expiry.
@@ -16,3 +18,6 @@ All notable changes to llave are documented here. The format follows [Keep a Cha
 - Seller CLI: `init`, `keygen`, `issue`, `inspect`, `legacy`, `claim-server`.
 - Example: a caption writer with a free and a pro mode.
 - CI on Python 3.10 to 3.14 on Linux, plus macOS and Windows.
+
+[Unreleased]: https://github.com/victorbarrera1/llave/compare/v0.1.0...develop
+[0.1.0]: https://github.com/victorbarrera1/llave/releases/tag/v0.1.0
