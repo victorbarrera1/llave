@@ -34,6 +34,18 @@ def _machine_id() -> str:
     return ""
 
 
+def _mac_address() -> str:
+    """The network card's address, or "" when Python had to make one up.
+
+    Without a readable MAC (containers, some VMs) ``uuid.getnode()`` returns a
+    random number with the multicast bit set, different on every run.
+    """
+    node = uuid.getnode()
+    if node >> 40 & 1:
+        return ""
+    return f"{node:x}"
+
+
 def fingerprint(app: str) -> str:
     """32 hex characters that identify this machine for ``app``.
 
@@ -42,7 +54,7 @@ def fingerprint(app: str) -> str:
     override = os.environ.get("LLAVE_FINGERPRINT")
     if override:
         return override
-    parts = [app, platform.system(), platform.machine(), _machine_id(), f"{uuid.getnode():x}"]
+    parts = [app, platform.system(), platform.machine(), _machine_id(), _mac_address()]
     return hashlib.sha256("|".join(parts).encode("utf-8")).hexdigest()[:32]
 
 
