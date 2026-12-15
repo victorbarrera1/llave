@@ -4,6 +4,13 @@ All notable changes to llave are documented here. The format follows [Keep a Cha
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-15
+
+### Fixed
+
+- The machine fingerprint no longer changes on every run on machines without a readable MAC address (containers, some VMs). Before, the license file stopped validating and the buyer lost their activation each time they opened the tool.
+- README: a key for another plan (like `team`) only unlocks `gate.has("pro")` if `plans` says so.
+
 ## [0.1.0] - 2026-12-15
 
 ### Added
@@ -19,5 +26,6 @@ All notable changes to llave are documented here. The format follows [Keep a Cha
 - Example: a caption writer with a free and a pro mode.
 - CI on Python 3.10 to 3.14 on Linux, plus macOS and Windows.
 
-[Unreleased]: https://github.com/victorbarrera1/llave/compare/v0.1.0...develop
+[Unreleased]: https://github.com/victorbarrera1/llave/compare/v0.1.1...develop
+[0.1.1]: https://github.com/victorbarrera1/llave/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/victorbarrera1/llave/releases/tag/v0.1.0
