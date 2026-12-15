@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-from ..keys import InvalidKey, verify_key
+from pathlib import Path
+
+from ..keys import InvalidKey, looks_like_key, verify_key
+from ..legacy import Allowlist
 from .base import Grant, Provider, Rejected
 
 
@@ -15,12 +18,19 @@ class Offline(Provider):
 
     name = "offline"
 
-    def __init__(self, public_key: str, app: str):
+    def __init__(self, public_key: str, app: str, legacy: Allowlist | dict | str | Path | None = None):
         super().__init__(transport=None)
         self.public_key = public_key
         self.app = app
+        if legacy is not None and not isinstance(legacy, Allowlist):
+            legacy = Allowlist.load(legacy, public_key, app)
+        self.legacy = legacy
 
     def _grant(self, key: str) -> Grant:
+        if self.legacy is not None and not looks_like_key(key):
+            if key in self.legacy:
+                return Grant(plan=self.legacy.plan, activation_id="legacy")
+            raise Rejected("not-found", "This license key isn't on the list of keys sold for this tool.")
         try:
             claims = verify_key(self.public_key, key, app=self.app)
         except InvalidKey as err:
