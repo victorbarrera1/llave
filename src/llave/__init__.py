@@ -4,9 +4,10 @@ __version__ = "0.1.0.dev0"
 
 from .gate import Gate, License, LicenseRequired  # noqa: E402
 from .keys import InvalidKey, generate_keypair, issue_key, verify_key  # noqa: E402
-from .providers import Gumroad, LemonSqueezy, Offline, Polar, Rejected, Unavailable  # noqa: E402
+from .providers import AnyOf, Gumroad, LemonSqueezy, Offline, Polar, Rejected, Unavailable  # noqa: E402
 
 __all__ = [
+    "AnyOf",
     "Gate",
     "Gumroad",
     "InvalidKey",
