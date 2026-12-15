@@ -62,12 +62,13 @@ This creates `llave-private.key` (keep it secret, it's added to `.gitignore`) an
 ```python
 from my_tool_license import gate, handle_license_command
 
+
 def main():
-    handle_license_command()          # handles: my-tool license activate <key> | status | deactivate
+    handle_license_command()  # handles: my-tool license activate <key> | status | deactivate
     if gate.has("pro"):
         run_the_paid_feature()
     else:
-        print(gate.locked_message("pro"))   # tells the user where to buy and how to activate
+        print(gate.locked_message("pro"))  # tells the user where to buy and how to activate
 ```
 
 **3. Sell a copy.** Someone pays you, you run:
@@ -89,7 +90,9 @@ Same `Gate`, different provider:
 from llave import Gate, Polar, Gumroad, LemonSqueezy
 
 gate = Gate("my-tool", Polar(organization_id="your-org-uuid"), buy_url="https://polar.sh/your-org")
-gate = Gate("my-tool", Gumroad(product_id="your-product-id", max_uses=3), buy_url="https://you.gumroad.com/l/my-tool")
+gate = Gate(
+    "my-tool", Gumroad(product_id="your-product-id", max_uses=3), buy_url="https://you.gumroad.com/l/my-tool"
+)
 gate = Gate("my-tool", LemonSqueezy(product_id=12345, store_id=678), buy_url="https://...")
 ```
 
@@ -118,8 +121,8 @@ from llave import AnyOf, Gate, Offline, Polar
 gate = Gate(
     "my-tool",
     AnyOf(
-        Polar(organization_id="your-org-uuid"),                      # new sales
-        Offline(PUBLIC_KEY, "my-tool", legacy="legacy.json"),        # everyone who bought on Lemon Squeezy
+        Polar(organization_id="your-org-uuid"),  # new sales
+        Offline(PUBLIC_KEY, "my-tool", legacy="legacy.json"),  # everyone who bought on Lemon Squeezy
     ),
 )
 ```
@@ -143,12 +146,12 @@ Use test mode (`sk_test_` / `rk_test_`) until you're ready; the page says so whe
 
 ```python
 Gate(
-    "my-tool",                       # app name: keys for another app won't work here
+    "my-tool",  # app name: keys for another app won't work here
     provider,
-    buy_url="https://...",           # shown when something is locked
+    buy_url="https://...",  # shown when something is locked
     plans={"pro": ["export", "batch"], "team": ["export", "batch", "seats"]},
-    grace_days=7,                    # how long to keep working when the store can't be reached
-    recheck_hours=24,                # how often to ask the store again
+    grace_days=7,  # how long to keep working when the store can't be reached
+    recheck_hours=24,  # how often to ask the store again
     activate_hint="my-tool license activate <your-key>",
 )
 ```
