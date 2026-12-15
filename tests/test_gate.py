@@ -195,6 +195,14 @@ def test_run_cli(gate, capsys):
     assert gate.run_cli(["nonsense"]) == 2
 
 
+def test_provider_label():
+    from llave.gate import provider_label
+
+    assert provider_label("offline") == "signed key"
+    assert provider_label("anyof:polar+offline") == "Polar or signed key"
+    assert provider_label("custom") == "custom"
+
+
 def test_run_cli_reports_offline(gate, provider, clock, capsys):
     gate.activate("KEY-1")
     provider.validate_answer = Unavailable("down")
