@@ -1,6 +1,6 @@
 """llave: license keys for the AI tool you sell."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0.dev0"
 
 from .gate import Gate, License, LicenseRequired  # noqa: E402
 from .keys import InvalidKey, generate_keypair, issue_key, verify_key  # noqa: E402
