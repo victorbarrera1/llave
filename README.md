@@ -10,7 +10,7 @@
 ![demo of llave: free mode, issuing a key, activating it and unlocking pro](docs/demo.gif)
 
 ```bash
-pip install llave
+pip install git+https://github.com/victorbarrera1/llave
 llave init my-tool      # signing keys + a license module ready to import
 ```
 
@@ -42,8 +42,10 @@ llave is one small library (one dependency: `cryptography`) that sits between yo
 ## Install
 
 ```bash
-pip install llave           # or: uv add llave
+pip install git+https://github.com/victorbarrera1/llave   # or: uv add git+https://github.com/victorbarrera1/llave
 ```
+
+llave is not on PyPI yet, so it installs from GitHub.
 
 Python 3.10+ on Linux, macOS and Windows.
 
